@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
 import { SITE } from '../../data/site.ts';
 
-// Server-side endpoint — niet vooraf renderen.
+// Server-side endpoint, niet vooraf renderen.
 export const prerender = false;
 
 interface ContactPayload {
@@ -82,7 +82,7 @@ export const POST: APIRoute = async ({ request }) => {
   const safe = {
     name: escapeHtml(name),
     email: escapeHtml(email),
-    phone: phone ? escapeHtml(phone) : '—',
+    phone: phone ? escapeHtml(phone) : 'Niet opgegeven',
     subject: escapeHtml(subject),
     message: escapeHtml(message).replace(/\n/g, '<br />'),
   };
@@ -114,7 +114,7 @@ export const POST: APIRoute = async ({ request }) => {
       </div>
       <div style="border:1px solid #e7edf3;border-top:0;border-radius:0 0 16px 16px;padding:28px 32px;font-size:15px;line-height:1.65;">
         <p style="margin:0 0 16px;">Beste ${safe.name},</p>
-        <p style="margin:0 0 16px;">Bedankt voor uw aanvraag bij <strong>HubIzi Schilderwerken</strong>. We hebben uw bericht goed ontvangen en nemen zo snel mogelijk — meestal binnen één werkdag — contact met u op.</p>
+        <p style="margin:0 0 16px;">Bedankt voor uw aanvraag bij <strong>HubIzi Schilderwerken</strong>. We hebben uw bericht goed ontvangen en nemen zo snel mogelijk (meestal binnen één werkdag) contact met u op.</p>
         <div style="background:#f7fafd;border-radius:12px;padding:16px 20px;margin:20px 0;">
           <p style="margin:0 0 6px;color:#6b7686;font-size:13px;text-transform:uppercase;letter-spacing:.08em;">Uw bericht</p>
           <p style="margin:0;color:#3c4655;">${safe.message}</p>
@@ -131,7 +131,7 @@ export const POST: APIRoute = async ({ request }) => {
       from: fromEmail,
       to: [toEmail],
       replyTo: email,
-      subject: `Nieuwe aanvraag: ${subject} — ${name}`,
+      subject: `Nieuwe aanvraag: ${subject} van ${name}`,
       html: adminHtml,
     });
 

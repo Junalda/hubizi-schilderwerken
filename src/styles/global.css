@@ -1,5 +1,5 @@
 /* =====================================================================
-   HubIzi Schilderwerken — Design tokens & global styles
+   HubIzi Schilderwerken: Design tokens & global styles
    Premium, minimalistisch. Baby blue voert de boventoon, logokleuren
    als spaarzame accenten, veel witruimte.
    ===================================================================== */
@@ -353,7 +353,7 @@ p {
 
 /* --- Reveal-animatie bij scroll ---
    Alleen verbergen wanneer JS actief is (html.js). Zonder JS blijft alle
-   inhoud zichtbaar — goed voor toegankelijkheid en SEO. */
+   inhoud zichtbaar, goed voor toegankelijkheid en SEO. */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
     opacity: 0;

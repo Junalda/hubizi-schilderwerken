@@ -74,7 +74,7 @@ export const SITE = {
     countryCode: 'NL',
   },
 
-  // Bedrijfsregistratie — vul aan zodra bekend
+  // Bedrijfsregistratie, vul aan zodra bekend
   kvk: '', // KvK-nummer (nog toe te voegen)
   vat: '', // btw-nummer (nog toe te voegen)
 
@@ -85,7 +85,7 @@ export const SITE = {
   },
 
   openingHours: [
-    { days: 'Maandag t/m vrijdag', hours: '08:00 – 17:00' },
+    { days: 'Maandag t/m vrijdag', hours: '08:00 tot 17:00' },
     { days: 'Zaterdag', hours: 'Op afspraak' },
     { days: 'Zondag', hours: 'Gesloten' },
   ],
@@ -193,7 +193,7 @@ export const PROCESS: ProcessStep[] = [
     step: '04',
     title: 'Oplevering & nazorg',
     description:
-      'Samen lopen we het resultaat na. Pas als u tevreden bent, is de klus klaar — met advies voor behoud van het resultaat.',
+      'Samen lopen we het resultaat na. Pas als u tevreden bent, is de klus klaar, met advies voor behoud van het resultaat.',
   },
 ];
 
