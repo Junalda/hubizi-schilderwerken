@@ -1,0 +1,24 @@
+{
+  "name": "hubizi-schilderwerken",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium, minimalistische website voor HubIzi Schilderwerken uit Waalwijk.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "assets": "node scripts/generate-assets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@astrojs/vercel": "^8.0.4",
+    "astro": "^5.1.5",
+    "resend": "^4.0.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

@@ -1,0 +1,433 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, SERVICES } from '../data/site.ts';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Neem contact op met HubIzi Schilderwerken uit Waalwijk. Vraag vrijblijvend een offerte aan of stel uw vraag — u krijgt meestal binnen één werkdag antwoord."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Laten we uw project bespreken"
+    lead="Vraag vrijblijvend een offerte aan of stel uw vraag. Vul het formulier in, bel of app — u krijgt meestal binnen één werkdag antwoord."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+  />
+
+  <section class="section section--tight">
+    <div class="container contact">
+      <!-- Formulier -->
+      <div class="contact__form-wrap" data-reveal>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="contact-form__row">
+            <div class="field">
+              <label for="name">Naam <span aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="phone">Telefoon</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mailadres <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="subject">Onderwerp</label>
+            <select id="subject" name="subject">
+              <option value="Algemene vraag">Algemene vraag</option>
+              {SERVICES.map((s) => <option value={s.title}>{s.title}</option>)}
+              <option value="Offerteaanvraag">Offerteaanvraag</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Bericht <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required
+              placeholder="Vertel kort over uw project: wat, waar en wanneer."></textarea>
+          </div>
+
+          <!-- Honeypot tegen spam -->
+          <div class="contact-form__hp" aria-hidden="true">
+            <label for="company">Bedrijf (niet invullen)</label>
+            <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="contact-form__consent">
+            <input type="checkbox" id="consent" name="consent" required />
+            <label for="consent">
+              Ik ga akkoord dat mijn gegevens worden gebruikt om mijn aanvraag te
+              beantwoorden.
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg contact-form__submit">
+            <span class="contact-form__label">Verstuur aanvraag <Icon name="send" size={18} /></span>
+            <span class="contact-form__spinner" aria-hidden="true"></span>
+          </button>
+
+          <p id="form-status" class="contact-form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Contactgegevens -->
+      <aside class="contact__aside" data-reveal style="--reveal-delay:0.1s">
+        <div class="contact-card">
+          <h2>Direct contact</h2>
+          <ul class="contact-card__list">
+            <li>
+              <span class="contact-card__ico"><Icon name="phone" size={20} /></span>
+              <div>
+                <span class="contact-card__label">Bellen</span>
+                <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-card__ico"><Icon name="whatsapp" size={20} /></span>
+              <div>
+                <span class="contact-card__label">WhatsApp</span>
+                <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">Stuur een bericht</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-card__ico"><Icon name="mail" size={20} /></span>
+              <div>
+                <span class="contact-card__label">E-mail</span>
+                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </div>
+            </li>
+            <li>
+              <span class="contact-card__ico"><Icon name="map-pin" size={20} /></span>
+              <div>
+                <span class="contact-card__label">Adres</span>
+                <span>{SITE.address.street}, {SITE.address.postalCode} {SITE.address.city}</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="contact-card__hours">
+            <h3><Icon name="clock" size={18} /> Openingstijden</h3>
+            <ul>
+              {
+                SITE.openingHours.map((o) => (
+                  <li>
+                    <span>{o.days}</span>
+                    <span>{o.hours}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .contact__form-wrap {
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-radius: var(--radius-xl);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .contact-form__row {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .field label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .field span {
+    color: var(--accent-red);
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+      background var(--dur) var(--ease);
+  }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--baby-400);
+    background: var(--bg);
+    box-shadow: 0 0 0 4px var(--baby-100);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .contact-form__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .contact-form__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .contact-form__consent input {
+    margin-top: 0.2rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .contact-form__submit {
+    position: relative;
+    justify-self: start;
+  }
+
+  .contact-form__spinner {
+    display: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  .contact-form[data-loading] .contact-form__label {
+    visibility: hidden;
+  }
+
+  .contact-form[data-loading] .contact-form__spinner {
+    display: block;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .contact-form__status {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .contact-form__status[data-state='success'] {
+    color: var(--accent-green);
+  }
+
+  .contact-form__status[data-state='error'] {
+    color: var(--accent-red);
+  }
+
+  /* Aside */
+  .contact-card {
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(160deg, var(--baby-50), var(--surface-2));
+    border: 1px solid var(--baby-200);
+  }
+
+  .contact-card h2 {
+    font-size: 1.5rem;
+  }
+
+  .contact-card__list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .contact-card__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .contact-card__ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--primary-strong);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .contact-card__label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.1rem;
+  }
+
+  .contact-card__list a,
+  .contact-card__list div > span:last-child {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .contact-card__list a:hover {
+    color: var(--primary-strong);
+  }
+
+  .contact-card__hours {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--baby-200);
+  }
+
+  .contact-card__hours h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .contact-card__hours ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .contact-card__hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  .contact-card__hours li span:last-child {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  @media (min-width: 560px) {
+    .contact-form__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .contact {
+      grid-template-columns: 1.35fr 0.85fr;
+    }
+    .contact__aside {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  if (form && status) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const setStatus = (msg: string, state: 'success' | 'error' | '') => {
+        status.textContent = msg;
+        if (state) status.setAttribute('data-state', state);
+        else status.removeAttribute('data-state');
+      };
+
+      form.setAttribute('data-loading', '');
+      setStatus('', '');
+
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+          form.reset();
+          setStatus(
+            'Bedankt voor uw bericht! We nemen zo snel mogelijk contact met u op.',
+            'success'
+          );
+        } else {
+          setStatus(
+            result?.error ||
+              'Er ging iets mis bij het versturen. Probeer het later opnieuw of bel ons.',
+            'error'
+          );
+        }
+      } catch {
+        setStatus(
+          'Er ging iets mis bij het versturen. Controleer uw verbinding of bel ons.',
+          'error'
+        );
+      } finally {
+        form.removeAttribute('data-loading');
+      }
+    });
+  }
+</script>

@@ -1,0 +1,59 @@
+---
+/**
+ * Woord-/beeldmerk lockup: penseel + "HUBIZI Schilderwerken".
+ * mono: voor donkere achtergronden (footer).
+ */
+import Logo from './Logo.astro';
+import { SITE } from '../data/site.ts';
+
+interface Props {
+  mono?: boolean;
+  markHeight?: number;
+  class?: string;
+}
+
+const { mono = false, markHeight = 40, class: className = '' } = Astro.props;
+---
+
+<span class={`brand ${mono ? 'brand--mono' : ''} ${className}`}>
+  <Logo height={markHeight} mono={mono} holeColor={mono ? 'transparent' : 'var(--bg)'} />
+  <span class="brand__text">
+    <span class="brand__name">HUBIZI</span>
+    <span class="brand__sub">{SITE.shortName === 'HubIzi' ? 'Schilderwerken' : ''}</span>
+  </span>
+</span>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .brand__name {
+    font-weight: 800;
+    font-size: 1.32rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .brand__sub {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent-red);
+    font-style: italic;
+    margin-top: 0.15rem;
+  }
+
+  .brand--mono .brand__name,
+  .brand--mono .brand__sub {
+    color: currentColor;
+  }
+</style>

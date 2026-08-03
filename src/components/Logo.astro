@@ -1,0 +1,71 @@
+---
+/**
+ * HubIzi Schilderwerken beeldmerk (inline SVG).
+ * Een penseel waarvan de haren een gekleurde skyline vormen.
+ *
+ * mono: rendert het merk volledig in currentColor (voor donkere vlakken).
+ * holeColor: kleur van het gaatje in de handgreep (standaard de achtergrond).
+ */
+interface Props {
+  mono?: boolean;
+  class?: string;
+  height?: number;
+  holeColor?: string;
+  title?: string;
+}
+
+const {
+  mono = false,
+  class: className = '',
+  height,
+  holeColor = 'var(--bg, #ffffff)',
+  title = 'HubIzi Schilderwerken',
+} = Astro.props;
+
+const inkFill = mono ? 'currentColor' : 'var(--ink)';
+
+const bars = [
+  { x: 20, top: 84, color: 'var(--accent-red)' },
+  { x: 37, top: 78, color: 'var(--accent-yellow)' },
+  { x: 54, top: 92, color: 'var(--accent-green)' },
+  { x: 71, top: 74, color: 'var(--accent-blue)' },
+  { x: 88, top: 86, color: 'var(--accent-teal)' },
+];
+const barW = 12;
+const barBottom = 124;
+const barR = 5;
+
+const styleAttr = height ? `height:${height}px;width:auto` : undefined;
+---
+
+<svg
+  class={`logo ${className}`}
+  style={styleAttr}
+  viewBox="0 0 120 132"
+  role="img"
+  aria-label={title}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>{title}</title>
+  {/* Haren / skyline */}
+  {
+    bars.map((b) => (
+      <rect
+        x={b.x}
+        y={b.top}
+        width={barW}
+        height={barBottom - b.top}
+        rx={barR}
+        fill={mono ? 'currentColor' : b.color}
+      />
+    ))
+  }
+  {/* Metalen huls (dak) */}
+  <path
+    d="M60 40 C48 47 38 66 24 96 L60 74 L96 96 C82 66 72 47 60 40 Z"
+    fill={inkFill}
+  />
+  {/* Handgreep */}
+  <rect x="47" y="6" width="26" height="52" rx="13" fill={inkFill}></rect>
+  <circle cx="60" cy="22" r="7" fill={holeColor}></circle>
+</svg>

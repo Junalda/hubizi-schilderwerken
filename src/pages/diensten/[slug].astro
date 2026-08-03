@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE, SERVICES } from '../../data/site.ts';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const others = SERVICES.filter((s) => s.slug !== service.slug);
+
+const serviceSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.description,
+    serviceType: service.title,
+    provider: { '@id': `${SITE.url}/#business` },
+    areaServed: { '@type': 'City', name: 'Waalwijk' },
+    url: `${SITE.url}/diensten/${service.slug}`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: 'Diensten', item: `${SITE.url}/diensten` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: service.title,
+        item: `${SITE.url}/diensten/${service.slug}`,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={service.title} description={service.short} jsonLd={serviceSchema}>
+  <PageHero
+    eyebrow="Dienst"
+    title={service.title}
+    lead={service.short}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Diensten', href: '/diensten' },
+      { label: service.title },
+    ]}
+  >
+    <span class="service-hero__icon" aria-hidden="true" style={`--accent:${service.accent}`}>
+      <Icon name={service.icon} size={30} />
+    </span>
+  </PageHero>
+
+  <section class="section section--tight">
+    <div class="container service-detail">
+      <div class="service-detail__main">
+        <p class="service-detail__intro" data-reveal>{service.description}</p>
+
+        <h2 data-reveal>Wat het inhoudt</h2>
+        <ul class="checklist" data-reveal>
+          {
+            service.highlights.map((h) => (
+              <li>
+                <Icon name="check" size={18} /> <span>{h}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <aside class="service-detail__aside" data-reveal>
+        <div class="service-detail__panel" style={`--accent:${service.accent}`}>
+          <h3>Geschikt voor</h3>
+          <ul>
+            {
+              service.suitedFor.map((s) => (
+                <li>
+                  <Icon name="arrow" size={16} /> <span>{s}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <a href="/contact" class="btn btn--primary" style="width:100%">
+            Offerte aanvragen <Icon name="arrow" size={18} />
+          </a>
+          <a href={SITE.phoneHref} class="service-detail__phone">
+            <Icon name="phone" size={17} /> {SITE.phoneDisplay}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="other-services">
+        <h2 data-reveal>Andere diensten</h2>
+        <div class="grid grid--2" style="margin-top:1.75rem">
+          {
+            others.map((s, i) => (
+              <a
+                href={`/diensten/${s.slug}`}
+                class="other-card card card--hover"
+                data-reveal
+                style={`--reveal-delay:${i * 0.08}s; --accent:${s.accent}`}
+              >
+                <span class="other-card__icon">
+                  <Icon name={s.icon} size={22} />
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.short}</p>
+                </div>
+                <Icon name="arrow" size={20} class="other-card__arrow" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .service-hero__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    margin-top: 1.75rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .service-detail {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .service-detail__intro {
+    font-size: clamp(1.1rem, 1.7vw, 1.28rem);
+    color: var(--ink-soft);
+  }
+
+  .service-detail__main h2 {
+    margin-top: 2.5rem;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 1.05rem;
+  }
+
+  .checklist :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: var(--accent-green);
+  }
+
+  .service-detail__panel {
+    padding: clamp(1.75rem, 3vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-detail__panel::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .service-detail__panel h3 {
+    font-size: 1.15rem;
+  }
+
+  .service-detail__panel ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 1.75rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .service-detail__panel li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    color: var(--ink-soft);
+  }
+
+  .service-detail__panel li :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+    color: var(--accent);
+  }
+
+  .service-detail__phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-strong);
+  }
+
+  @media (min-width: 860px) {
+    .service-detail {
+      grid-template-columns: 1.5fr 1fr;
+    }
+    .service-detail__aside {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+
+  /* Other services */
+  .other-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .other-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    color: var(--accent);
+  }
+
+  .other-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .other-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 0.2rem;
+  }
+
+  .other-card__arrow {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--primary-strong);
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .other-card:hover .other-card__arrow {
+    transform: translateX(4px);
+  }
+</style>

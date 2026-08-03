@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import type { Service } from '../data/site.ts';
+
+interface Props {
+  service: Service;
+  index?: number;
+}
+
+const { service, index = 0 } = Astro.props;
+---
+
+<a
+  href={`/diensten/${service.slug}`}
+  class="service-card card card--hover"
+  data-reveal
+  style={`--reveal-delay:${index * 0.08}s; --card-accent:${service.accent}`}
+>
+  <span class="service-card__icon" aria-hidden="true">
+    <Icon name={service.icon} size={26} />
+  </span>
+  <h3 class="service-card__title">{service.title}</h3>
+  <p class="service-card__text">{service.short}</p>
+  <span class="arrow-link service-card__cta">
+    Meer over deze dienst <Icon name="arrow" size={18} />
+  </span>
+</a>
+
+<style>
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: var(--card-accent, var(--primary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .service-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .service-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--card-accent) 12%, var(--surface));
+    color: var(--card-accent, var(--primary));
+  }
+
+  .service-card__title {
+    margin-top: 0.25rem;
+  }
+
+  .service-card__text {
+    color: var(--muted);
+    flex-grow: 1;
+  }
+
+  .service-card__cta {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+  }
+</style>

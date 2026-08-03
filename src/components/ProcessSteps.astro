@@ -1,0 +1,68 @@
+---
+import { PROCESS } from '../data/site.ts';
+---
+
+<ol class="process">
+  {
+    PROCESS.map((step, i) => (
+      <li class="process__item" data-reveal style={`--reveal-delay:${i * 0.08}s`}>
+        <span class="process__step">{step.step}</span>
+        <div class="process__body">
+          <h3 class="process__title">{step.title}</h3>
+          <p class="process__text">{step.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .process {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+    counter-reset: step;
+  }
+
+  .process__item {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+
+  .process__step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: var(--radius);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary-strong);
+    background: var(--baby-100);
+    letter-spacing: -0.02em;
+  }
+
+  .process__title {
+    font-size: 1.2rem;
+  }
+
+  .process__text {
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  @media (min-width: 720px) {
+    .process {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

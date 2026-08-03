@@ -1,0 +1,190 @@
+---
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+import { SITE, NAV, SERVICES } from '../data/site.ts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a href="/" aria-label={`${SITE.name} — home`}>
+          <Brand mono markHeight={44} />
+        </a>
+        <p class="site-footer__tagline">{SITE.tagline}</p>
+        <div class="site-footer__social">
+          <a href={SITE.social.facebook} aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Icon name="facebook" size={20} /></a>
+          <a href={SITE.social.instagram} aria-label="Instagram" target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={20} /></a>
+          <a href={SITE.social.tiktok} aria-label="TikTok" target="_blank" rel="noopener noreferrer"><Icon name="tiktok" size={20} /></a>
+        </div>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Navigatie">
+        <h3 class="site-footer__title">Menu</h3>
+        <ul>
+          {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Diensten">
+        <h3 class="site-footer__title">Diensten</h3>
+        <ul>
+          {
+            SERVICES.map((s) => (
+              <li>
+                <a href={`/diensten/${s.slug}`}>{s.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h3 class="site-footer__title">Contact</h3>
+        <ul class="site-footer__contact">
+          <li>
+            <Icon name="map-pin" size={18} />
+            <span>{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.city}</span>
+          </li>
+          <li>
+            <Icon name="phone" size={18} />
+            <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+          </li>
+          <li>
+            <Icon name="mail" size={18} />
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>&copy; {year} {SITE.name}. Alle rechten voorbehouden.</p>
+      <p class="site-footer__meta">
+        {SITE.owner} · {SITE.address.city}
+        {SITE.kvk && <span> · KvK {SITE.kvk}</span>}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: #c9d4e0;
+    padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__brand {
+    color: #fff;
+    max-width: 30ch;
+  }
+
+  .site-footer__tagline {
+    margin-top: 1rem;
+    color: #9fb0c2;
+    font-size: 0.98rem;
+    font-style: italic;
+  }
+
+  .site-footer__social {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .site-footer__social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #c9d4e0;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+      background var(--dur) var(--ease);
+  }
+
+  .site-footer__social a:hover {
+    color: #fff;
+    border-color: var(--baby-400);
+    background: rgba(124, 188, 235, 0.14);
+  }
+
+  .site-footer__title {
+    color: #fff;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.1rem;
+  }
+
+  .site-footer__col ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .site-footer__col a {
+    color: #c9d4e0;
+    transition: color var(--dur) var(--ease);
+  }
+
+  .site-footer__col a:hover {
+    color: #fff;
+  }
+
+  .site-footer__contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .site-footer__contact :global(svg) {
+    color: var(--baby-400);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .site-footer__bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: #8a9bad;
+  }
+
+  @media (min-width: 640px) {
+    .site-footer__grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+    .site-footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .site-footer__grid {
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    }
+    .site-footer__brand {
+      grid-column: auto;
+    }
+  }
+</style>

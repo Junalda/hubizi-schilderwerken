@@ -1,0 +1,323 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import ValueGrid from '../components/ValueGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../data/site.ts';
+
+const timeline = [
+  {
+    year: '2012 – 2016',
+    title: 'Ervaring bij Mitch Schilderwerken',
+    text: 'De eerste jaren in het schildersvak, met oog voor kwaliteit en netjes afgeleverd werk.',
+  },
+  {
+    year: '2016 – 2017',
+    title: 'Omscholing tot schilder',
+    text: 'Een bewuste keuze voor het vak, met een stevige basis in technieken en materialen.',
+  },
+  {
+    year: '2017 – heden',
+    title: 'Zelfstandig schilder',
+    text: 'Als ZZP-schilder ervaring opgedaan met uiteenlopende ondergronden, klanten en projecten.',
+  },
+  {
+    year: '2026',
+    title: 'HubIzi Schilderwerken',
+    text: 'De eigen onderneming met professionele spuitcabine in Waalwijk — spuit- en schilderwerk op het hoogste niveau.',
+  },
+];
+---
+
+<BaseLayout
+  title="Over ons"
+  description="Maak kennis met HubIzi Schilderwerken uit Waalwijk. Vakmanschap, precisie en passie voor kleur, opgebouwd uit jarenlange ervaring."
+>
+  <PageHero
+    eyebrow="Over ons"
+    title="Vakmanschap met passie voor kleur"
+    lead="HubIzi Schilderwerken is opgebouwd uit jarenlange ervaring, precisie en de wens om schilderwerk naar een hoger niveau te brengen."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Over ons' }]}
+  />
+
+  <!-- Verhaal -->
+  <section class="section section--tight">
+    <div class="container story">
+      <div class="story__content">
+        <span class="eyebrow" data-reveal>Ons verhaal</span>
+        <h2 data-reveal style="--reveal-delay:0.05s">
+          Ontstaan uit ervaring en vakmanschap
+        </h2>
+        <p data-reveal style="--reveal-delay:0.1s">
+          HubIzi is opgericht door <strong>{SITE.owner}</strong>. Als
+          fijnbankwerker leerde hij nauwkeurig werken op millimeterniveau — een
+          precisie die hij meenam naar het schildersvak. Die combinatie van
+          technisch inzicht en oog voor detail vormt vandaag de basis van HubIzi
+          Schilderwerken.
+        </p>
+        <p data-reveal style="--reveal-delay:0.14s">
+          Tijdens eerder werk bij een spuitbedrijf ontdekte hij hoe efficiënt,
+          schoon en precies je kunt werken met de juiste apparatuur en ruimte.
+          Dat inspireerde hem om een eigen professionele spuitcabine op te zetten
+          in Waalwijk, waar kwaliteit, precisie en passie samenkomen.
+        </p>
+        <p data-reveal style="--reveal-delay:0.18s">
+          Het resultaat: hoogwaardig spuit- en schilderwerk voor particulieren,
+          meubelzaken en timmerbedrijven — geleverd met de zorg en aandacht die
+          echt vakmanschap kenmerkt.
+        </p>
+      </div>
+      <aside class="story__aside" data-reveal>
+        <div class="story__card">
+          <Logo height={80} mono holeColor="transparent" />
+          <p class="story__slogan">{SITE.tagline}</p>
+          <dl class="story__facts">
+            <div>
+              <dt>Oprichter</dt>
+              <dd>{SITE.owner}</dd>
+            </div>
+            <div>
+              <dt>Standplaats</dt>
+              <dd>{SITE.address.city}</dd>
+            </div>
+            <div>
+              <dt>Specialisme</dt>
+              <dd>Spuit- &amp; schilderwerk</dd>
+            </div>
+            <div>
+              <dt>Werkt voor</dt>
+              <dd>Particulier &amp; zakelijk</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Missie & visie -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="grid grid--2">
+        <article class="mv" data-reveal>
+          <span class="mv__icon"><Icon name="target" size={24} /></span>
+          <h2>Onze missie</h2>
+          <p>
+            Vakmanschap naar een hoger niveau tillen door perfectie in elk
+            detail. In onze spuitcabine komen kwaliteit, precisie en passie
+            samen — zodat elk project met de grootste zorg wordt opgeleverd.
+          </p>
+        </article>
+        <article class="mv" data-reveal style="--reveal-delay:0.08s">
+          <span class="mv__icon"><Icon name="sparkle" size={24} /></span>
+          <h2>Onze visie</h2>
+          <p>
+            Echt goed werk komt voort uit toewijding, innovatie en
+            samenwerking. We willen een plek zijn waar vakmensen samenwerken,
+            leren en groeien — ondersteund door moderne technieken en duurzame
+            materialen.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waarden -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Waar we voor staan</span>
+          <h2 data-reveal style="--reveal-delay:0.05s">Onze waarden</h2>
+        </div>
+        <p class="section-lead" data-reveal style="--reveal-delay:0.1s">
+          De uitgangspunten die je terugziet in elk project.
+        </p>
+      </div>
+      <div style="margin-top:2.5rem">
+        <ValueGrid />
+      </div>
+    </div>
+  </section>
+
+  <!-- Tijdlijn -->
+  <section class="section section--surface">
+    <div class="container">
+      <span class="eyebrow" data-reveal>Ervaring</span>
+      <h2 data-reveal style="--reveal-delay:0.05s">Een weg vol vakmanschap</h2>
+      <ol class="timeline">
+        {
+          timeline.map((item, i) => (
+            <li class="timeline__item" data-reveal style={`--reveal-delay:${i * 0.06}s`}>
+              <span class="timeline__year">{item.year}</span>
+              <div class="timeline__body">
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Benieuwd wat HubIzi voor u kan betekenen?"
+    text="Vertel over uw project — we denken graag met u mee over kleur, materiaal en aanpak."
+  />
+</BaseLayout>
+
+<style>
+  .story {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .story__content p {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .story__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(155deg, var(--baby-700), var(--baby-900));
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .story__slogan {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .story__facts {
+    width: 100%;
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+
+  .story__facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .story__facts dt {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+  }
+
+  .story__facts dd {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  @media (min-width: 860px) {
+    .story {
+      grid-template-columns: 1.4fr 0.85fr;
+    }
+    .story__aside {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+
+  /* Missie / visie */
+  .mv {
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+
+  .mv__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius);
+    background: var(--baby-100);
+    color: var(--primary-strong);
+    margin-bottom: 1.1rem;
+  }
+
+  .mv h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  }
+
+  .mv p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* Timeline */
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 0;
+  }
+
+  .timeline__item {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line-strong);
+    position: relative;
+  }
+
+  .timeline__year {
+    font-weight: 700;
+    color: var(--primary-strong);
+    font-size: 0.95rem;
+  }
+
+  .timeline__body h3 {
+    font-size: 1.25rem;
+  }
+
+  .timeline__body p {
+    margin-top: 0.4rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 720px) {
+    .timeline__item {
+      grid-template-columns: 12rem 1fr;
+      align-items: start;
+    }
+    .timeline__year {
+      padding-top: 0.2rem;
+    }
+  }
+
+  /* Section head */
+  .section-head {
+    display: grid;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  @media (min-width: 860px) {
+    .section-head {
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+    }
+    .section-head .section-lead {
+      text-align: right;
+      justify-self: end;
+    }
+  }
+</style>

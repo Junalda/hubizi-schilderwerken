@@ -1,0 +1,569 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import ValueGrid from '../components/ValueGrid.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, SERVICES, STATS, FAQ } from '../data/site.ts';
+
+const faqSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout jsonLd={faqSchema}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <span class="hero__blob hero__blob--1"></span>
+      <span class="hero__blob hero__blob--2"></span>
+      <span class="hero__grid"></span>
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <span class="hero__badge" data-reveal>
+          <Icon name="map-pin" size={15} /> Schildersbedrijf uit Waalwijk
+        </span>
+        <h1 data-reveal style="--reveal-delay:0.06s">
+          Perfectie in kleur.<br />
+          <span class="hero__accent">Vakmanschap, gedeeld.</span>
+        </h1>
+        <p class="hero__lead" data-reveal style="--reveal-delay:0.14s">
+          HubIzi Schilderwerken levert hoogwaardig schilderwerk, meubelspuitwerk
+          en professionele afwerking. Strak, duurzaam en precies tot op de
+          millimeter — voor particulieren én bedrijven.
+        </p>
+        <div class="hero__actions" data-reveal style="--reveal-delay:0.2s">
+          <a href="/contact" class="btn btn--primary btn--lg">
+            Offerte aanvragen <Icon name="arrow" size={18} />
+          </a>
+          <a href="/diensten" class="btn btn--ghost btn--lg">Bekijk diensten</a>
+        </div>
+        <ul class="hero__usps" data-reveal style="--reveal-delay:0.26s">
+          <li><Icon name="check" size={18} /> Gratis &amp; vrijblijvende offerte</li>
+          <li><Icon name="check" size={18} /> 10+ jaar ervaring</li>
+          <li><Icon name="check" size={18} /> B2C &amp; B2B</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" data-reveal style="--reveal-delay:0.15s">
+        <div class="hero__card">
+          <div class="hero__mark">
+            <Logo height={116} holeColor="var(--bg)" />
+          </div>
+          <p class="hero__card-tag">Perfectie in elk detail</p>
+          <div class="hero__swatches" aria-hidden="true">
+            <span style="background:var(--accent-red)"></span>
+            <span style="background:var(--accent-yellow)"></span>
+            <span style="background:var(--accent-green)"></span>
+            <span style="background:var(--accent-blue)"></span>
+            <span style="background:var(--accent-teal)"></span>
+          </div>
+        </div>
+        <div class="hero__float hero__float--tl">
+          <Icon name="star" size={18} />
+          <span>Vakmanschap</span>
+        </div>
+        <div class="hero__float hero__float--br">
+          <Icon name="spray" size={18} />
+          <span>Professionele spuitcabine</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-band">
+    <div class="container">
+      <dl class="stats">
+        {
+          STATS.map((s, i) => (
+            <div class="stats__item" data-reveal style={`--reveal-delay:${i * 0.06}s`}>
+              <dt class="stats__value">{s.value}</dt>
+              <dd class="stats__label">{s.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- DIENSTEN -->
+  <section class="section" id="diensten">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Onze diensten</span>
+          <h2 data-reveal style="--reveal-delay:0.05s">Alles voor een perfect resultaat</h2>
+        </div>
+        <p class="section-lead" data-reveal style="--reveal-delay:0.1s">
+          Van schilderwerk tot spuitwerk en de perfecte afwerking — drie
+          diensten die naadloos in elkaar overlopen.
+        </p>
+      </div>
+      <div class="grid grid--3" style="margin-top:2.5rem">
+        {SERVICES.map((service, i) => <ServiceCard service={service} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- OVER / WAAROM -->
+  <section class="section section--surface">
+    <div class="container about-split">
+      <div class="about-split__media" data-reveal>
+        <div class="about-split__panel">
+          <Logo height={92} mono holeColor="transparent" />
+          <blockquote>
+            &ldquo;Vakmanschap naar een hoger niveau tillen door perfectie in
+            elk detail.&rdquo;
+          </blockquote>
+          <cite>{SITE.owner} · oprichter</cite>
+        </div>
+      </div>
+      <div class="about-split__content">
+        <span class="eyebrow" data-reveal>Over HubIzi</span>
+        <h2 data-reveal style="--reveal-delay:0.05s">
+          Ontstaan uit ervaring, vakmanschap en passie voor kleur
+        </h2>
+        <p data-reveal style="--reveal-delay:0.1s">
+          HubIzi Schilderwerken is opgericht door {SITE.owner}, met jarenlange
+          ervaring als fijnbankwerker en schilder. Die achtergrond vertaalt zich
+          in een manier van werken waarin precisie, netheid en een strakke
+          afwerking altijd voorop staan.
+        </p>
+        <p data-reveal style="--reveal-delay:0.14s">
+          Met een professionele spuitcabine in Waalwijk levert HubIzi
+          hoogwaardig spuit- en schilderwerk aan particulieren, meubelzaken en
+          timmerbedrijven — en dat tegen een eerlijke prijs.
+        </p>
+        <a href="/over-ons" class="arrow-link" data-reveal style="--reveal-delay:0.18s">
+          Lees ons verhaal <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WERKWIJZE -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Werkwijze</span>
+          <h2 data-reveal style="--reveal-delay:0.05s">In vier stappen naar resultaat</h2>
+        </div>
+        <p class="section-lead" data-reveal style="--reveal-delay:0.1s">
+          Duidelijk, transparant en zonder verrassingen. Zo weet u precies waar
+          u aan toe bent.
+        </p>
+      </div>
+      <div style="margin-top:2.5rem">
+        <ProcessSteps />
+      </div>
+    </div>
+  </section>
+
+  <!-- WAARDEN -->
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Waar we voor staan</span>
+          <h2 data-reveal style="--reveal-delay:0.05s">Onze waarden</h2>
+        </div>
+        <p class="section-lead" data-reveal style="--reveal-delay:0.1s">
+          Vier uitgangspunten die je terugziet in elk project dat we opleveren.
+        </p>
+      </div>
+      <div style="margin-top:2.5rem">
+        <ValueGrid />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container faq-layout">
+      <div class="faq-layout__intro">
+        <span class="eyebrow" data-reveal>Veelgestelde vragen</span>
+        <h2 data-reveal style="--reveal-delay:0.05s">Goed om te weten</h2>
+        <p data-reveal style="--reveal-delay:0.1s" class="section-lead">
+          Staat uw vraag er niet tussen? Neem gerust contact op — we denken
+          graag met u mee.
+        </p>
+        <a href="/contact" class="btn btn--ghost" data-reveal style="--reveal-delay:0.15s">
+          Stel uw vraag
+        </a>
+      </div>
+      <div class="faq-layout__list">
+        <Faq />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3rem, 7vw, 6.5rem) clamp(3rem, 6vw, 5rem);
+    background: linear-gradient(180deg, var(--baby-50) 0%, var(--bg) 78%);
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(20px);
+  }
+
+  .hero__blob--1 {
+    top: -20%;
+    right: -8%;
+    width: 42rem;
+    height: 42rem;
+    background: radial-gradient(circle, rgba(124, 188, 235, 0.35), transparent 60%);
+  }
+
+  .hero__blob--2 {
+    bottom: -30%;
+    left: -12%;
+    width: 34rem;
+    height: 34rem;
+    background: radial-gradient(circle, rgba(167, 211, 240, 0.28), transparent 60%);
+  }
+
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        var(--line) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%);
+    -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%);
+    opacity: 0.5;
+  }
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    border: 1px solid var(--baby-200);
+    box-shadow: var(--shadow-xs);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-strong);
+  }
+
+  .hero__badge :global(svg) {
+    color: var(--accent-red);
+  }
+
+  .hero h1 {
+    margin-top: 1.4rem;
+  }
+
+  .hero__accent {
+    color: var(--primary-strong);
+    background: linear-gradient(120deg, var(--baby-500), var(--baby-700));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero__lead {
+    margin-top: 1.5rem;
+    font-size: clamp(1.1rem, 1.7vw, 1.28rem);
+    color: var(--ink-soft);
+    max-width: 54ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .hero__usps {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .hero__usps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .hero__usps :global(svg) {
+    color: var(--accent-green);
+  }
+
+  /* Hero visual */
+  .hero__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero__card {
+    position: relative;
+    width: min(100%, 25rem);
+    aspect-ratio: 4 / 4.2;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 2rem;
+  }
+
+  .hero__mark {
+    display: grid;
+    place-items: center;
+    width: 10.5rem;
+    height: 10.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--baby-50), var(--bg) 70%);
+  }
+
+  .hero__card-tag {
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: -0.01em;
+  }
+
+  .hero__swatches {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .hero__swatches span {
+    width: 1.75rem;
+    height: 0.55rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .hero__float {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .hero__float--tl {
+    top: 8%;
+    left: -4%;
+  }
+
+  .hero__float--tl :global(svg) {
+    color: var(--accent-yellow);
+  }
+
+  .hero__float--br {
+    bottom: 10%;
+    right: -6%;
+  }
+
+  .hero__float--br :global(svg) {
+    color: var(--accent-red);
+  }
+
+  @media (min-width: 980px) {
+    .hero__inner {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero__float {
+      display: none;
+    }
+  }
+
+  /* STATS */
+  .stats-band {
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1rem;
+    margin: 0;
+  }
+
+  .stats__item {
+    text-align: center;
+    padding: 0.5rem;
+  }
+
+  .stats__value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    letter-spacing: -0.03em;
+    color: var(--primary-strong);
+    line-height: 1;
+  }
+
+  .stats__label {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  @media (min-width: 720px) {
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stats__item + .stats__item {
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  /* Section head */
+  .section-head {
+    display: grid;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  @media (min-width: 860px) {
+    .section-head {
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+    }
+    .section-head .section-lead {
+      text-align: right;
+      justify-self: end;
+    }
+  }
+
+  /* About split */
+  .about-split {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .about-split__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: clamp(2rem, 4vw, 3rem);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(155deg, var(--baby-700), var(--baby-900));
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .about-split__panel blockquote {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .about-split__panel cite {
+    font-style: normal;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .about-split__content p {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+  }
+
+  .about-split__content .arrow-link {
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 860px) {
+    .about-split {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+  }
+
+  /* FAQ layout */
+  .faq-layout {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .faq-layout__intro p {
+    margin-top: 1rem;
+  }
+
+  .faq-layout__intro .btn {
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 900px) {
+    .faq-layout {
+      grid-template-columns: 0.8fr 1.2fr;
+    }
+    .faq-layout__intro {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+</style>

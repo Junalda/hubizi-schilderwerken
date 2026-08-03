@@ -1,0 +1,96 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site.ts';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Klaar voor een strak, duurzaam resultaat?',
+  text = 'Vraag vrijblijvend een offerte aan of stel uw vraag. U krijgt meestal binnen één werkdag antwoord.',
+} = Astro.props;
+---
+
+<section class="cta-band section--tight">
+  <div class="container">
+    <div class="cta-band__inner" data-reveal>
+      <div class="cta-band__pattern" aria-hidden="true"></div>
+      <div class="cta-band__content">
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="cta-band__actions">
+        <a href="/contact" class="btn btn--light btn--lg">
+          Offerte aanvragen <Icon name="arrow" size={18} />
+        </a>
+        <a href={SITE.phoneHref} class="btn btn--lg cta-band__phone">
+          <Icon name="phone" size={18} /> {SITE.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band__inner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(2.25rem, 5vw, 3.75rem);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--baby-600), var(--baby-800));
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .cta-band__pattern {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 85% -20%,
+        rgba(255, 255, 255, 0.18),
+        transparent 45%
+      ),
+      radial-gradient(circle at 10% 120%, rgba(255, 255, 255, 0.12), transparent 40%);
+    pointer-events: none;
+  }
+
+  .cta-band__content {
+    position: relative;
+    max-width: 40ch;
+  }
+
+  .cta-band__content h2 {
+    color: #fff;
+  }
+
+  .cta-band__content p {
+    margin-top: 0.75rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .cta-band__actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cta-band__phone {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: none;
+  }
+
+  .cta-band__phone:hover {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+  }
+</style>

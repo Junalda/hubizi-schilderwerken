@@ -1,0 +1,93 @@
+---
+import { FAQ } from '../data/site.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  items?: typeof FAQ;
+}
+
+const { items = FAQ } = Astro.props;
+---
+
+<div class="faq" data-reveal>
+  {
+    items.map((item, i) => (
+      <details class="faq__item" name="faq" open={i === 0}>
+        <summary class="faq__q">
+          <span>{item.question}</span>
+          <span class="faq__marker" aria-hidden="true">
+            <Icon name="arrow" size={18} />
+          </span>
+        </summary>
+        <div class="faq__a">
+          <p>{item.answer}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    transition: border-color var(--dur) var(--ease),
+      box-shadow var(--dur) var(--ease);
+  }
+
+  .faq__item[open] {
+    border-color: var(--baby-200);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.4rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--ink);
+    list-style: none;
+  }
+
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__marker {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    background: var(--baby-50);
+    color: var(--primary-strong);
+    transition: transform var(--dur) var(--ease), background var(--dur) var(--ease);
+  }
+
+  .faq__item[open] .faq__marker {
+    transform: rotate(90deg);
+    background: var(--baby-100);
+  }
+
+  .faq__a {
+    padding: 0 1.4rem 1.3rem;
+    color: var(--muted);
+  }
+
+  .faq__a p {
+    max-width: 68ch;
+  }
+</style>
