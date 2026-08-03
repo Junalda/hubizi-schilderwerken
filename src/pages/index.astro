@@ -31,9 +31,6 @@ const faqSchema = [
     </div>
     <div class="container hero__inner">
       <div class="hero__content">
-        <span class="hero__badge" data-reveal>
-          <Icon name="map-pin" size={15} /> Schildersbedrijf uit Waalwijk
-        </span>
         <h1 data-reveal style="--reveal-delay:0.06s">
           Perfectie in kleur.<br />
           <span class="hero__accent">Vakmanschap, gedeeld.</span>
@@ -70,14 +67,6 @@ const faqSchema = [
             <span style="background:var(--accent-teal)"></span>
           </div>
         </div>
-        <div class="hero__float hero__float--tl">
-          <Icon name="star" size={18} />
-          <span>Vakmanschap</span>
-        </div>
-        <div class="hero__float hero__float--br">
-          <Icon name="spray" size={18} />
-          <span>Professionele spuitcabine</span>
-        </div>
       </div>
     </div>
   </section>
@@ -112,7 +101,7 @@ const faqSchema = [
         </p>
       </div>
       <div class="grid grid--3" style="margin-top:2.5rem">
-        {SERVICES.map((service, i) => <ServiceCard service={service} index={i} />)}
+        {SERVICES.map((service, i) => <ServiceCard service={service} index={i} showIcon={false} />)}
       </div>
     </div>
   </section>
@@ -185,7 +174,7 @@ const faqSchema = [
         </p>
       </div>
       <div style="margin-top:2.5rem">
-        <ValueGrid />
+        <ValueGrid showIcon={false} />
       </div>
     </div>
   </section>
@@ -257,26 +246,8 @@ const faqSchema = [
     align-items: center;
   }
 
-  .hero__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0.95rem;
-    border-radius: var(--radius-pill);
-    background: var(--bg);
-    border: 1px solid var(--baby-200);
-    box-shadow: var(--shadow-xs);
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--primary-strong);
-  }
-
-  .hero__badge :global(svg) {
-    color: var(--accent-red);
-  }
-
   .hero h1 {
-    margin-top: 1.4rem;
+    margin-top: 0.5rem;
   }
 
   .hero__accent {
@@ -372,49 +343,9 @@ const faqSchema = [
     border-radius: var(--radius-pill);
   }
 
-  .hero__float {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 0.9rem;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    box-shadow: var(--shadow);
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--ink);
-    white-space: nowrap;
-  }
-
-  .hero__float--tl {
-    top: 8%;
-    left: -4%;
-  }
-
-  .hero__float--tl :global(svg) {
-    color: var(--accent-yellow);
-  }
-
-  .hero__float--br {
-    bottom: 10%;
-    right: -6%;
-  }
-
-  .hero__float--br :global(svg) {
-    color: var(--accent-red);
-  }
-
   @media (min-width: 980px) {
     .hero__inner {
       grid-template-columns: 1.05fr 0.95fr;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .hero__float {
-      display: none;
     }
   }
 

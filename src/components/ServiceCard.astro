@@ -5,9 +5,10 @@ import type { Service } from '../data/site.ts';
 interface Props {
   service: Service;
   index?: number;
+  showIcon?: boolean;
 }
 
-const { service, index = 0 } = Astro.props;
+const { service, index = 0, showIcon = true } = Astro.props;
 ---
 
 <a
@@ -16,9 +17,13 @@ const { service, index = 0 } = Astro.props;
   data-reveal
   style={`--reveal-delay:${index * 0.08}s; --card-accent:${service.accent}`}
 >
-  <span class="service-card__icon" aria-hidden="true">
-    <Icon name={service.icon} size={26} />
-  </span>
+  {
+    showIcon && (
+      <span class="service-card__icon" aria-hidden="true">
+        <Icon name={service.icon} size={26} />
+      </span>
+    )
+  }
   <h3 class="service-card__title">{service.title}</h3>
   <p class="service-card__text">{service.short}</p>
   <span class="arrow-link service-card__cta">
