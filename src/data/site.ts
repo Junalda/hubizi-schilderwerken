@@ -99,7 +99,6 @@ export const SITE = {
 
 /** Hoofdnavigatie. */
 export const NAV: NavItem[] = [
-  { label: 'Home', href: '/' },
   { label: 'Diensten', href: '/diensten' },
   { label: 'Over ons', href: '/over-ons' },
   { label: 'Contact', href: '/contact' },

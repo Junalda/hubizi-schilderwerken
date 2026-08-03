@@ -48,11 +48,6 @@ const serviceSchema = [
     eyebrow="Dienst"
     title={service.title}
     lead={service.short}
-    crumbs={[
-      { label: 'Home', href: '/' },
-      { label: 'Diensten', href: '/diensten' },
-      { label: service.title },
-    ]}
   >
     <span class="service-hero__icon" aria-hidden="true" style={`--accent:${service.accent}`}>
       <Icon name={service.icon} size={30} />

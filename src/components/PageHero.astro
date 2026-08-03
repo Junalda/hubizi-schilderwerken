@@ -1,41 +1,19 @@
 ---
 /**
- * Compacte hero voor subpagina's, met broodkruimel.
+ * Compacte hero voor subpagina's.
  */
-import Icon from './Icon.astro';
-
-interface Crumb {
-  label: string;
-  href?: string;
-}
-
 interface Props {
   eyebrow?: string;
   title: string;
   lead?: string;
-  crumbs?: Crumb[];
 }
 
-const { eyebrow, title, lead, crumbs = [] } = Astro.props;
+const { eyebrow, title, lead } = Astro.props;
 ---
 
 <section class="page-hero">
   <div class="page-hero__glow" aria-hidden="true"></div>
   <div class="container">
-    {
-      crumbs.length > 0 && (
-        <nav class="crumbs" aria-label="Broodkruimel">
-          <ol>
-            {crumbs.map((c, i) => (
-              <li>
-                {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
-                {i < crumbs.length - 1 && <Icon name="arrow" size={13} />}
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
     {eyebrow && <span class="eyebrow" data-reveal>{eyebrow}</span>}
     <h1 data-reveal style="--reveal-delay:0.05s">{title}</h1>
     {lead && <p class="page-hero__lead" data-reveal style="--reveal-delay:0.12s">{lead}</p>}
@@ -75,39 +53,5 @@ const { eyebrow, title, lead, crumbs = [] } = Astro.props;
     font-size: clamp(1.1rem, 1.8vw, 1.3rem);
     color: var(--ink-soft);
     max-width: 60ch;
-  }
-
-  .crumbs {
-    margin-bottom: 1.5rem;
-  }
-
-  .crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    list-style: none;
-    padding: 0;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-
-  .crumbs li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .crumbs a:hover {
-    color: var(--primary-strong);
-  }
-
-  .crumbs [aria-current='page'] {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .crumbs :global(svg) {
-    color: var(--line-strong);
   }
 </style>
