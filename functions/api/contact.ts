@@ -1,9 +1,8 @@
-import type { APIRoute } from 'astro';
+// Cloudflare Pages Function port of src/pages/api/contact.ts
 import { Resend } from 'resend';
-import { SITE } from '../../data/site.ts';
+import { SITE } from '../../src/data/site.ts';
 
 // Server-side endpoint, niet vooraf renderen.
-export const prerender = false;
 
 interface ContactPayload {
   name?: string;
@@ -31,7 +30,7 @@ const json = (data: unknown, status = 200) =>
     headers: { 'Content-Type': 'application/json' },
   });
 
-export const POST: APIRoute = async ({ request }) => {
+export const onRequestPost = async ({ request, env }: { request: Request; env: Record<string, string | undefined> }) => {
   let payload: ContactPayload;
   try {
     payload = (await request.json()) as ContactPayload;
@@ -60,11 +59,11 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: errors.join(' ') }, 422);
   }
 
-  const apiKey = import.meta.env.RESEND_API_KEY;
+  const apiKey = env.RESEND_API_KEY;
   const fromEmail =
-    import.meta.env.CONTACT_FROM_EMAIL ||
+    env.CONTACT_FROM_EMAIL ||
     'HubIzi Schilderwerken <no-reply@hubizischilderwerken.nl>';
-  const toEmail = import.meta.env.CONTACT_TO_EMAIL || SITE.email;
+  const toEmail = env.CONTACT_TO_EMAIL || SITE.email;
 
   if (!apiKey) {
     console.error('RESEND_API_KEY ontbreekt in de omgevingsvariabelen.');
@@ -164,3 +163,6 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 };
+
+export const onRequest = () =>
+  new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405, headers: { 'Content-Type': 'application/json', Allow: 'POST' } });
